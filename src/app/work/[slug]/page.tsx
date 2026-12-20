@@ -155,32 +155,19 @@ export default async function WorkPage({ params }: Props) {
                     )}
                     {section.image && (
                       <figure
-                        className={`case-study-image mt-6 overflow-hidden rounded-xl${
-                          section.image.variant === "phone" ? " case-study-image--phone" : " border border-hairline bg-[var(--surface)]"
+                        className={`case-study-image mt-6${
+                          section.image.variant === "phone" ? " case-study-image--phone overflow-hidden rounded-xl" : ""
                         }`}
                       >
-                        {section.image.variant === "phone" ? (
-                          <ExpandableCaseStudyImage
-                            src={section.image.src}
-                            alt={section.image.alt}
-                            width={section.image.width ?? 3024}
-                            height={section.image.height ?? 1652}
-                          />
-                        ) : (
-                          <Image
-                            src={section.image.src}
-                            alt={section.image.alt}
-                            width={section.image.width ?? 3024}
-                            height={section.image.height ?? 1652}
-                            className="h-auto w-full"
-                            sizes="(max-width: 768px) 100vw, 900px"
-                          />
-                        )}
-                        {section.image.variant !== "phone" && (
-                          <figcaption className="px-4 py-3 text-sm text-[var(--muted)]">
-                            {section.image.caption}
-                          </figcaption>
-                        )}
+                        <ExpandableCaseStudyImage
+                          src={section.image.src}
+                          alt={section.image.alt}
+                          width={section.image.width ?? 3024}
+                          height={section.image.height ?? 1652}
+                          {...(section.image.variant === "phone"
+                            ? {}
+                            : { variant: "wide" as const, sizes: "(max-width: 768px) 100vw, 900px" })}
+                        />
                       </figure>
                     )}
                   </div>

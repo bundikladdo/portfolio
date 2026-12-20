@@ -1388,6 +1388,48 @@ p {
   box-shadow: 0 8px 20px rgb(20 18 11 / 18%);
 }
 
+/* Full-width screenshots: rounded, no frame, enlarge icon on hover or focus. */
+.expandable-case-study-image--wide .expandable-case-study-image__preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: transparent;
+}
+
+.expandable-case-study-image--wide .expandable-case-study-image__preview .expandable-case-study-image__source {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.expandable-case-study-image--wide .expandable-case-study-image__button {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.expandable-case-study-image--wide .expandable-case-study-image__preview:hover .expandable-case-study-image__button,
+.expandable-case-study-image--wide .expandable-case-study-image__preview:focus-visible .expandable-case-study-image__button {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: none) {
+  .expandable-case-study-image--wide .expandable-case-study-image__button {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.case-study-image-dialog--wide {
+  width: min(94vw, 80rem);
+}
+
 .expandable-case-study-image__button,
 .case-study-image-dialog__close {
   position: absolute;

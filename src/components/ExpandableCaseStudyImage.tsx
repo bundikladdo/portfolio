@@ -9,15 +9,25 @@ type Props = {
   width: number;
   height: number;
   sizes?: string;
+  /** "phone" frames a portrait shot on the dotted grid; "wide" shows a full-width screenshot. */
+  variant?: "phone" | "wide";
 };
 
-export function ExpandableCaseStudyImage({ src, alt, width, height, sizes = "160px" }: Props) {
+export function ExpandableCaseStudyImage({
+  src,
+  alt,
+  width,
+  height,
+  sizes = "160px",
+  variant = "phone",
+}: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const wide = variant === "wide";
 
   return (
-    <div className="expandable-case-study-image">
+    <div className={`expandable-case-study-image${wide ? " expandable-case-study-image--wide" : ""}`}>
       <button
-        className="expandable-case-study-image__preview work-card-dotted-grid"
+        className={`expandable-case-study-image__preview${wide ? "" : " work-card-dotted-grid"}`}
         type="button"
         aria-label={`Enlarge image: ${alt}`}
         aria-haspopup="dialog"
@@ -47,7 +57,7 @@ export function ExpandableCaseStudyImage({ src, alt, width, height, sizes = "160
       </button>
       <dialog
         ref={dialogRef}
-        className="case-study-image-dialog"
+        className={`case-study-image-dialog${wide ? " case-study-image-dialog--wide" : ""}`}
         aria-label={`Enlarged image: ${alt}`}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialogRef.current?.close();
@@ -70,7 +80,7 @@ export function ExpandableCaseStudyImage({ src, alt, width, height, sizes = "160
             />
           </svg>
         </button>
-        <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 768px) 100vw, 672px" className="case-study-image-dialog__image" />
+        <Image src={src} alt={alt} width={width} height={height} sizes={wide ? "(max-width: 768px) 100vw, 1200px" : "(max-width: 768px) 100vw, 672px"} className="case-study-image-dialog__image" />
       </dialog>
     </div>
   );
