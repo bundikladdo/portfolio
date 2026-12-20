@@ -158,6 +158,15 @@ export const selectedWork: WorkCard[] = [
     case: true,
   },
   {
+    slug: "verk",
+    line: "Verk: making a capable product feel like one product",
+    about: "Product redesign · Design system",
+    year: "2026",
+    visual: "dotted-grid",
+    artwork: { src: "/work/verk/board.png", width: 1148, height: 1058 },
+    case: true,
+  },
+  {
     slug: "garga",
     line: "Garga: an AI astrology app that gives the same answer twice",
     about: {
@@ -228,6 +237,14 @@ export const jobs: Job[] = [
         status: "live",
         description:
           "A CRM built around the contacts people already save from Reepl’s browser extension.",
+      },
+      {
+        slug: "verk",
+        title: "Verk",
+        status: "live",
+        description:
+          "Redesigned Verk, an AI task and project manager, so every screen follows one set of rules.",
+        href: "https://verkapp.com",
       },
       {
         slug: "reepl-mobile",
@@ -837,5 +854,145 @@ export const caseStudies: Record<string, CaseStudy> = {
       "A side project, live on garga.app. I’m a designer who respects the source — not a pandit.",
     image: "/garga.png",
     url: "https://garga.app",
+  },
+  verk: {
+    problem:
+      "Verk had tasks, projects, an inbox, an AI agent and integrations, and the product worked. The experience didn’t hold together: two text densities, no shared answer to what “the same” means, stacked headers and failing contrast.",
+    shipped:
+      "A redesign of the app shell, tasks, projects, inbox, home, board, agent panel, and empty and loading states, built on one set of rules that the build now enforces.",
+    outcome:
+      "Live. One header height, one control size, one radius and one loader across the product. User-facing impact hasn’t been measured yet.",
+    url: "https://verkapp.com",
+    story: {
+      title: "Verk: making a capable product feel like one product",
+      subtitle:
+        "Verk is an AI-powered task and project manager for startups and freelancers. The product worked, but every screen asked people to relearn it. I defined what “the same” means, applied it everywhere, and locked the rules into the build.",
+      metadata: [
+        { label: "Role", value: "Product designer · Research, UX, UI and design system", view: "design" },
+        { label: "Role", value: "Product designer · Research, UX, UI, design system, and implementation with Claude Code", view: "code" },
+        { label: "Scope", value: "App shell, tasks, projects, inbox, home, board, agent panel, empty and loading states" },
+        { label: "Timeline", value: "System foundation Dec 7 to 8, screen redesign Dec 14 to 17, 2026" },
+        { label: "Status", value: "Live" },
+      ],
+      artwork: { src: "/work/verk/board.png", width: 1148, height: 1058 },
+      sections: [
+        {
+          id: "verk-problem",
+          title: "The problem",
+          paragraphs: [
+            "I audited the product before changing anything. Four problems showed up.",
+          ],
+          list: [
+            "Two densities. The documented body text was 13.5px, but most of the app ran at 12px. Tasks felt cramped while Settings felt roomy, so it read like two products.",
+            "No shared answer to “what is the same?” Control heights, corner radii, border weights and header structures all varied by screen.",
+            "Stacked chrome. Many pages had two or three header layers, which used vertical space and made it unclear where you were.",
+            "Accessibility gaps. Dark-mode field borders were nearly invisible at 1.39:1, and warning text on white was 1.78:1.",
+          ],
+        },
+        {
+          id: "verk-approach",
+          title: "Approach",
+          paragraphs: [
+            "I changed the foundation first, then rebuilt the surfaces, then locked the rules so they would last. I worked in short loops: build a surface, look at it, correct it. When a screen looked off, I compared it to the Verk AI header button, the strongest piece of the product, and matched height, radius and spacing to it.",
+          ],
+          list: [
+            "One control, one radius. Buttons, sidebar rows, menu items, search and date cells share a 28px height and the same corner radius.",
+            "One header, one location. Stacked headers merged into a single 48px row, and the breadcrumb always shows the full path.",
+            "Colour is rare and means something. The brand tint belongs to @mentions only.",
+            "If it can’t succeed, don’t show it. A user who can’t delete a project doesn’t see Delete.",
+          ],
+          image: {
+            src: "/work/verk/board.png",
+            alt: "Verk project board with Backlog, Todo and In Progress columns of task cards",
+            caption: "The board: equal spacing around cards, one header row, and a column menu in place of the drag handle.",
+            width: 1148,
+            height: 1058,
+          },
+        },
+        {
+          id: "verk-task-view",
+          title: "The task view",
+          paragraphs: [
+            "Dialog, side panel and full page share one layout. Comments live only in the main area, never inside the properties column. Properties show just the value with no label and stay open, because they are reference data, not content to hide.",
+            "The new task dialog follows the command palette, because people already know how that feels. Property pickers are ghost buttons; unset ones are muted and set ones take the active state, so the dialog shows its own completion.",
+          ],
+          image: {
+            src: "/work/verk/task-view.png",
+            alt: "Verk task dialog with description, subtasks and activity on the left and properties on the right",
+            caption: "One layout for dialog, side panel and full page. Properties show only their values.",
+            width: 1148,
+            height: 1058,
+          },
+        },
+        {
+          id: "verk-home",
+          title: "Home, projects and the agent",
+          paragraphs: [
+            "Home opens with a short greeting and the agent composer, then project cards and a “Get started” group for setup like connecting MCP. A new chat opens with the identical composer, so the composer is the same place everywhere.",
+            "The Projects page reuses the task header, list and row patterns, so one habit covers both. The Verk AI panel opens full height so the top header collapses with it, a pattern I had proven in Reepl.",
+          ],
+          image: {
+            src: "/work/verk/home.png",
+            alt: "Verk home screen with a greeting, the agent composer, project cards and a Get started card",
+            caption: "Home: greeting, composer, recent projects and setup in one column.",
+            width: 1148,
+            height: 1058,
+          },
+        },
+        {
+          id: "verk-agent",
+          title: "Agent panel",
+          paragraphs: [
+            "The agent sits beside the work instead of on a separate page, with suggested questions scoped to the project you are in.",
+          ],
+          image: {
+            src: "/work/verk/agent-panel.png",
+            alt: "Verk AI panel open beside a project board with suggested questions and a composer",
+            caption: "The Verk AI panel opens full height next to the board.",
+            width: 1148,
+            height: 1058,
+          },
+        },
+        {
+          id: "verk-didnt-work",
+          title: "What didn’t work",
+          paragraphs: [],
+          list: [
+            "A drop shadow instead of an outline border read as a thick border in light mode, so I dropped it.",
+            "A collapsible Activity section hid the main content of the page. Since then I check a request against its context before building it.",
+            "Illustrations from verbal descriptions kept coming out wrong. I built a small canvas to rotate each shape in 3D and capture the exact pose.",
+            "Sidebar rows weren’t real links, so clicks felt unresponsive. Making the whole row a link fixed it.",
+          ],
+        },
+        {
+          id: "verk-making-it-last",
+          title: "Making it last",
+          paragraphs: [
+            "A system only helps if it holds. The rules are now enforced by the build, so hand-picked text sizes, stock shadows and off-system colours can’t creep back.",
+          ],
+          metrics: [
+            { value: "1,560 → 24", label: "raw text sizes" },
+            { value: "1.39 → 3.26:1", label: "dark-mode field border contrast" },
+            { value: "29 PRs", label: "about 860 frontend files" },
+          ],
+        },
+        {
+          id: "verk-engineering",
+          view: "code",
+          title: "Working with engineering and AI",
+          paragraphs: [
+            "I split the work into reviewable pieces, with the riskiest shell change last. Other agents reviewed for bugs, with a rule not to flag design decisions as bugs. I didn’t fake backend behaviour: needs like per-user favourite order and project management fields became tickets with plain-language context.",
+          ],
+        },
+        {
+          id: "verk-results",
+          title: "Results and what’s next",
+          paragraphs: [
+            "One header height, one control size, one radius and one loader across the product. I haven’t measured user-facing impact yet, so I won’t claim any.",
+            "Next I would measure task-creation time and navigation errors before and after, run usability sessions on the new header and task view, and add chart styling to the system.",
+          ],
+        },
+      ],
+    },
   },
 };
