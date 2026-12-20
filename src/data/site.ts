@@ -181,6 +181,7 @@ export const selectedWork: WorkCard[] = [
 
 export const featuredWork: WorkCard[] = [
   selectedWork[0], // Lead with the platform redesign and its revenue result.
+  selectedWork[4], // Then the Verk product redesign and design system.
   selectedWork[2], // Then the live onboarding case study.
   selectedWork[1], // Then native interactions and AI-assisted implementation.
 ];
